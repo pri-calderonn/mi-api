@@ -299,7 +299,6 @@ app.post("/boletas", authRequired, requireRole("CLIENTE"), async (req, res) => {
 
     await client.query("COMMIT");
 
-    // ✅ Detalle con nombre del producto (JOIN)
     const detRes = await pool.query(
       `SELECT d.id,
               d.boleta_id,
@@ -315,7 +314,7 @@ app.post("/boletas", authRequired, requireRole("CLIENTE"), async (req, res) => {
       [boleta.id]
     );
 
-    // ✅ Email del cliente
+    
     const userRes = await pool.query("SELECT email FROM usuarios WHERE id=$1", [usuario_id]);
     const cliente_email = userRes.rows[0]?.email || null;
 
@@ -329,7 +328,7 @@ app.post("/boletas", authRequired, requireRole("CLIENTE"), async (req, res) => {
   }
 });
 
-// ADMIN / VENDEDOR: ver todas las boletas (órdenes)
+
 app.get("/boletas", authRequired, requireRole("ADMIN", "VENDEDOR"), async (req, res) => {
   try {
     const result = await pool.query(
@@ -364,5 +363,5 @@ app.get("/boletas/mias", authRequired, requireRole("CLIENTE"), async (req, res) 
    START
 ========================= */
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`🚀 API cargada en http://0.0.0.0:${PORT}`);
+  console.log(` API cargada en http://0.0.0.0:${PORT}`);
 });
